@@ -2,9 +2,25 @@
 
 An interactive, animated model of a glutamatergic synapse, drawn close to scale, that runs in any web browser.
 
-**Live site:** https://jacobposner1.github.io/synapse/
+<p align="center">
+  <a href="https://jacobposner1.github.io/synapse/"><img alt="Open the live app" src="https://img.shields.io/badge/%E2%96%B6%20Open%20the%20live%20app-jacobposner1.github.io%2Fsynapse-2ea44f?style=for-the-badge"></a>
+</p>
 
-![QR code linking to the live site](figures/synapse-qr.svg)
+<p align="center"><b><a href="https://jacobposner1.github.io/synapse/">https://jacobposner1.github.io/synapse/</a></b><br>
+Runs in any browser, on a computer, tablet or phone. Nothing to install.</p>
+
+## Open the app
+
+| Option | Link |
+|---|---|
+| **In your browser** (recommended) | **[jacobposner1.github.io/synapse](https://jacobposner1.github.io/synapse/)** |
+| **Go straight to one view** | [Active zone](https://jacobposner1.github.io/synapse/) · [Whole synapse](https://jacobposner1.github.io/synapse/#whole-synapse) · [Whole neuron](https://jacobposner1.github.io/synapse/#neuron) · [Splicing map](https://jacobposner1.github.io/synapse/#splicing) · [Isoform builder](https://jacobposner1.github.io/synapse/#isoform) · [Neurexin Handshake](https://jacobposner1.github.io/synapse/#neurexin) |
+| **Neurexin Handshake on its own page** | [Standalone Handshake](https://jacobposner1.github.io/synapse/standalone/neurexin-handshake.html) |
+| **On your phone** | Scan the QR code below with your camera |
+| **Offline, as one file** | Open [`index.html`](index.html), click the **Download raw file** button (↓) at the top right, then open the saved file in any browser |
+| **Offline, everything** | [Download the whole repo as a ZIP](https://github.com/jacobposner1/synapse/archive/refs/heads/main.zip), unzip it and open `index.html` |
+
+<p align="center"><img alt="QR code linking to the live app" src="figures/synapse-qr.svg" width="180"></p>
 
 ## What's in it
 
