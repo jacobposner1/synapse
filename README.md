@@ -1,0 +1,77 @@
+# Synapse in Motion
+
+An interactive, animated model of a glutamatergic synapse, drawn close to scale, that runs in any web browser.
+
+**Live site:** https://jacobposner1.github.io/synapse/
+
+![QR code linking to the live site](figures/synapse-qr.svg)
+
+## What's in it
+
+The page has six views. You can link straight to most of them:
+
+| View | What it shows | Direct link |
+|---|---|---|
+| Active zone · to scale | One release site at 4 px per nm: vesicle docking, priming, Ca²⁺ entry and fusion, plus toxin and disease models | [opens first](https://jacobposner1.github.io/synapse/) |
+| Whole synapse | The full presynaptic terminal, cleft and spine | [`#whole-synapse`](https://jacobposner1.github.io/synapse/#whole-synapse) |
+| Whole neuron | A neuron adding up excitatory and inhibitory inputs | [`#neuron`](https://jacobposner1.github.io/synapse/#neuron) |
+| Splicing map | Every alternatively spliced protein at the release site | [`#splicing`](https://jacobposner1.github.io/synapse/#splicing) |
+| Isoform builder | Build single neurexin isoforms (gene, α/β/γ form, splice inserts) | [`#isoform`](https://jacobposner1.github.io/synapse/#isoform) |
+| **The Neurexin Handshake** | Neurexin–neuroligin signalling: which partners strengthen or weaken it, and six genotype models next to wild type (α- and β-neurexin knockouts, NRXN1 deletion, neurexin-2 deletion, neurexin-3 SS4 locked on or off). You can compare two models side by side. | [`#neurexin`](https://jacobposner1.github.io/synapse/#neurexin) |
+
+Hover over or tap any protein to see what it does and where the claim comes from.
+
+**Scope.** This is a teaching and discussion model, not a simulation. The strength and bond curves are illustrative, not measured, and some disruptors are shown together even though they act at different synapses or in different disease models. Claims that are disputed in the literature are marked as disputed on the page. Every source is listed in [REFERENCES.md](REFERENCES.md).
+
+## Use it, download it, change it
+
+Everything is plain HTML, CSS and JavaScript in one file. There's no build step, framework or server. Fonts load from Google Fonts, and if they can't load the page falls back to system fonts.
+
+- **View it offline:** download [`index.html`](index.html) (or the whole repo with **Code → Download ZIP**) and open it in a browser.
+- **Host your own copy:** fork the repo, then turn on **Settings → Pages → Deploy from branch → `main` / root**. Your copy will be at `https://<your-username>.github.io/synapse/`.
+- **Edit it:** open `index.html` in any text editor and reload the browser to see your changes.
+
+### Where things are in `index.html`
+
+- **Colours:** CSS custom properties at the top (`--nrx` neurexin, `--nl` neuroligin, `--glu` glutamate, `--ca` Ca²⁺, `--good` strengthens, `--bad` weakens, and so on). Changing a token recolours every view that uses it, and there's a dark-theme set as well.
+- **Views:** the buttons with `data-view="zoom | whole | neuron | splice | iso | nrx"` switch between views. Each view is drawn on a `<canvas>` by the script at the bottom of the file.
+- **Text:** step titles, descriptions, protein tooltips and citations are plain JavaScript objects (look for `STEPS`, `P` and `SCEN`), so you can change the wording without touching the drawing code.
+- **The Neurexin Handshake** is its own page, embedded as a string (`NRX_SRC`) and shown in an iframe. To edit it on its own:
+
+  ```bash
+  python3 tools/handshake.py extract   # writes standalone/neurexin-handshake.html
+  # edit standalone/neurexin-handshake.html and open it in a browser
+  python3 tools/handshake.py embed     # puts your edited version back into index.html
+  ```
+
+  `standalone/neurexin-handshake.html` also works by itself as a single-page version of the Handshake.
+
+### Files
+
+```
+index.html                         the whole site (all six views)
+standalone/neurexin-handshake.html The Neurexin Handshake as a standalone page
+tools/handshake.py                 moves the Handshake in and out of index.html
+figures/                           poster figures made from the site, and the QR code
+REFERENCES.md                      all 47 sources cited on the page, with DOIs and PubMed links
+docs/HOW-IT-WAS-MADE.md            how the page was researched and built, and how to build your own
+LICENSE                            MIT
+```
+
+## How it was made
+
+The model was researched and built in conversation with Claude (Anthropic), in autumn 2026. The literature was checked against PubMed along the way. [docs/HOW-IT-WAS-MADE.md](docs/HOW-IT-WAS-MADE.md) covers the research questions, the design decisions, a timeline, and a guide to building something similar.
+
+## Citing
+
+If you use or adapt this, please link back to the repo:
+
+> Posner J. *Synapse in Motion: an interactive model of the glutamatergic synapse* (2026). https://github.com/jacobposner1/synapse
+
+For scientific claims, please cite the primary papers in [REFERENCES.md](REFERENCES.md) rather than this page.
+
+## License
+
+MIT, see [LICENSE](LICENSE). You can copy, modify and redistribute this, including in teaching materials, as long as the copyright notice stays with it.
+
+Corrections are welcome: open an issue or a pull request.
