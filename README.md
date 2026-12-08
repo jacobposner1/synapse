@@ -22,6 +22,8 @@ Runs in any browser, on a computer, tablet or phone. Nothing to install.</p>
 
 <p align="center"><img alt="QR code linking to the live app" src="figures/synapse-qr.svg" width="180"></p>
 
+**Make it your own.** The whole app is one HTML file, so you can download it and change it however you like: in any text editor, with Python (the repo's [`tools/handshake.py`](tools/handshake.py) is an example), or by giving the file to your preferred AI model and asking it for the changes you want, such as new proteins, different colours or translated text. Then open the edited file in a browser to see the result. [More on editing below.](#use-it-download-it-change-it)
+
 ## What's in it
 
 The page has six views. You can link straight to most of them:
@@ -46,6 +48,7 @@ Everything is plain HTML, CSS and JavaScript in one file. There's no build step,
 - **View it offline:** download [`index.html`](index.html) (or the whole repo with **Code → Download ZIP**) and open it in a browser.
 - **Host your own copy:** fork the repo, then turn on **Settings → Pages → Deploy from branch → `main` / root**. Your copy will be at `https://<your-username>.github.io/synapse/`.
 - **Edit it:** open `index.html` in any text editor and reload the browser to see your changes.
+- **Edit it with Python or AI:** the file is plain text, so a Python script can read and rewrite it, and any AI model can work on it. Give the model `index.html` (or `standalone/neurexin-handshake.html` for just the Handshake) and describe what to change. Then open the result in a browser to check it. The notes below tell you, or the model, where each part lives.
 
 ### Where things are in `index.html`
 
